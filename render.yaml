@@ -1,0 +1,26 @@
+# Render.com deployment config for DaveApi
+# Commit to repo root (or set via Render UI: Blueprint > Deploy from render.yaml)
+
+services:
+    - type: web
+      name: dave-api
+      runtime: docker
+      plan: free # upgrade to 'starter' ($7/mo) if cold starts bite
+      dockerfilePath: ./src/DaveApi/Dockerfile
+      dockerContext: .
+      region: frankfurt # closest to UK on the free tier
+      healthCheckPath: /api/dave/health
+      autoDeploy: true
+      envVars:
+          - key: GROQ_API_KEY
+            sync: false # set in Render dashboard — never commit
+          - key: MONGODB_STAGING_CONNECTION_STRING
+            sync: false
+          - key: OPERATOR_PASSWORD
+            sync: false # set in Render dashboard — pick a strong password
+          - key: BAP_BASE_URL
+            value: https://www.buyanypart.co.uk
+          - key: ASPNETCORE_ENVIRONMENT
+            value: Production
+          - key: PORT
+            value: '8080'
